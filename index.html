@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réew mi Wear | Message T-shirts from The Gambia</title>
+<style>
+:root{--red:#ce1126;--blue:#0c1c8c;--green:#3a7728;--ink:#121a3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.55 system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:960px;margin:auto;padding:40px 20px}
+header{background:var(--blue);color:#fff}h1{font-size:clamp(2.6rem,10vw,5rem);line-height:1;margin:0 0 12px}h2{font-size:1.8rem;margin:0 0 16px}
+.flag{height:28px;background:linear-gradient(var(--red) 0 30%,#fff 30% 38%,var(--blue) 38% 62%,#fff 62% 70%,var(--green) 70%)}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}@media(max-width:650px){.studio{grid-template-columns:1fr}}
+.shirt{aspect-ratio:1;background:var(--ink);color:#fff;clip-path:polygon(30% 5%,40% 5%,50% 12%,60% 5%,70% 5%,100% 22%,88% 42%,76% 36%,76% 96%,24% 96%,24% 36%,12% 42%,0 22%);display:grid;place-items:center;padding:0 27%;text-align:center;font-weight:900;font-size:clamp(1.1rem,4vw,1.7rem);line-height:1.15}
+label{display:block;font-weight:700;margin-top:12px}select,input{width:100%;padding:12px;font:inherit;border:2px solid #c9cde0;border-radius:6px}
+.btn{display:inline-block;margin-top:18px;padding:13px 22px;border:0;border-radius:6px;background:var(--green);color:#fff;font:700 1rem system-ui;text-decoration:none;cursor:pointer}
+table{width:100%;border-collapse:collapse}td{padding:12px 0;border-bottom:1px solid #d8dbea}td+td{text-align:right;font-weight:700}
+footer{background:var(--ink);color:#fff;text-align:center}
+</style></head><body>
+<header><div class="wrap"><h1>Réew mi Wear</h1><p>Our Nation’s Wear. Clothing that carries your pride, your voice and your hustle, from The Gambia.</p><a class="btn" href="#design">Choose your slogan</a></div></header>
+<div class="flag"></div>
+<main>
+<section class="wrap studio" id="design">
+<div class="shirt" id="shirt" aria-live="polite"></div>
+<div><h2>Wear your message</h2>
+<label for="slogan">Slogan</label><select id="slogan">
+<optgroup label="Patriotic and cultural"><option>Born to Build Gambia</option><option>Tabax Reewmi: Not Just a Dream</option><option>Mandinka by Blood, Gambian by Heart</option><option>Wolof Wi: Xam Sa Bopp!</option></optgroup>
+<optgroup label="Motivational"><option>Small Hustle. Big Vision.</option><option>Dream in Silence. Deliver in Public.</option><option>They Laughed First. Now They Copy.</option></optgroup>
+<optgroup label="Funny and relatable"><option>Too Real for Fake Circles</option><option>I Came, I Saw, I Vexed and Slept</option><option>Jollof Before Drama</option></optgroup></select>
+<label for="item">Item</label><select id="item"><option>T-shirt</option><option>Polo shirt</option><option>Hoodie</option><option>Bucket hat</option><option>Cap</option></select>
+<label for="size">Size (for tops)</label><select id="size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1">
+<button class="btn" id="order">Order on WhatsApp</button><p id="note" role="status"></p></div>
+</section>
+<section class="wrap"><h2>Prices</h2><table>
+<tr><td>Printed T-shirts (unisex)</td><td>D400 to D600</td></tr>
+<tr><td>Polo shirts</td><td>Ask us</td></tr>
+<tr><td>Hoodies (seasonal)</td><td>D800 to D1,000</td></tr>
+<tr><td>Caps</td><td>D250</td></tr>
+<tr><td>Bucket hats</td><td>Ask us</td></tr>
+<tr><td>Bulk orders</td><td>Discounted</td></tr></table></section>
+<section class="wrap"><h2>Custom orders</h2><p>We print for events, schools and campaigns. Choose your item and quantity above, then tell us your own message on WhatsApp.</p>
+<h2>What we stand for</h2><p>Authenticity, cultural pride, bold expression, empowerment and community.</p></section>
+</main>
+<footer><div class="wrap"><strong>Réew mi Wear</strong><br>Where your voice meets fashion.</div></footer>
+<script>
+// PUT YOUR WHATSAPP NUMBER HERE: country code first, digits only, e.g. 220XXXXXXX
+const WHATSAPP = '';
+const $ = id => document.getElementById(id);
+const show = () => $('shirt').textContent = $('slogan').value;
+$('slogan').onchange = show; show();
+$('order').onclick = () => {
+  if (!WHATSAPP) { $('note').textContent = 'WhatsApp ordering is not set up yet. Please check back soon.'; return; }
+  const size = /hat|cap/i.test($('item').value) ? '' : ', size ' + $('size').value;
+  const msg = `Hello Réew mi Wear, I want to order ${$('qty').value} x ${$('item').value}${size}, with "${$('slogan').value}".`;
+  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+};
+</script></body></html>
